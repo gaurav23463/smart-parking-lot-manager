@@ -73,6 +73,7 @@ export function Operations() {
       const receipt = await checkoutTicket(checkoutId.trim())
       setFee(receipt.fee)
       setStatusMessage(`Checkout complete. Fee due: $${receipt.fee.toFixed(2)}`)
+      triggerRefresh()
     } catch (error) {
       setFee(null)
       setStatusMessage(error instanceof Error ? error.message : 'Checkout failed')
