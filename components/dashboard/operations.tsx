@@ -55,6 +55,7 @@ export function Operations() {
         rate: created.hourlyRate,
       })
       setStatusMessage(`Ticket ${created.id} issued successfully.`)
+      triggerRefresh()
       setPlate('')
     } catch (error) {
       setStatusMessage(error instanceof Error ? error.message : 'Entry failed')
